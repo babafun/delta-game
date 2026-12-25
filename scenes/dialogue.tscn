@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://b7rbxbq4i6m67"]
+
+[ext_resource type="Script" uid="uid://7y6rk3pplasg" path="res://gdscript/dialogue_box.gd" id="1_jwyou"]
+[ext_resource type="Shader" uid="uid://bg0cghe1umwwn" path="res://assets/shaders/rounded_clip.gdshader" id="2_led2e"]
+[ext_resource type="Script" uid="uid://bgpufcasrbdnr" path="res://gdscript/dialogue_motif_layer.gd" id="2_motif"]
+[ext_resource type="Script" uid="uid://bv22s466msp37" path="res://gdscript/dialogue_name_tag.gd" id="3_nametag"]
+[ext_resource type="Script" uid="uid://ibagvaplrtqb" path="res://gdscript/dialogue_gradient_bg.gd" id="4_gradbg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clip"]
+shader = ExtResource("2_led2e")
+shader_parameter/size = Vector2(100, 100)
+shader_parameter/corner_radius = 20.0
+
+[node name="DialogueBox" type="CanvasLayer" unique_id=1082660440]
+script = ExtResource("1_jwyou")
+
+[node name="Background" type="Panel" parent="." unique_id=2102302541]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -200.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
+
+[node name="Clip" type="SubViewportContainer" parent="Background" unique_id=111111001]
+material = SubResource("ShaderMaterial_clip")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Background/Clip" unique_id=111111002]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1104, 176)
+render_target_update_mode = 4
+
+[node name="Layers" type="Control" parent="Background/Clip/SubViewport" unique_id=89348474]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GradientBg" type="Control" parent="Background/Clip/SubViewport/Layers" unique_id=1002413779]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_gradbg")
+
+[node name="MotifLayer" type="Control" parent="Background/Clip/SubViewport/Layers" unique_id=1350357788]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_motif")
+
+[node name="Content" type="MarginContainer" parent="Background/Clip/SubViewport/Layers" unique_id=762444436]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Background/Clip/SubViewport/Layers/Content" unique_id=1066833511]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DialogueText" type="RichTextLabel" parent="Background/Clip/SubViewport/Layers/Content/VBox" unique_id=1331742987]
+layout_mode = 2
+text = "This is placeholder dialogue text for the static prototype."
+scroll_active = false
+
+[node name="NameTag" type="Control" parent="Background" unique_id=1925748500]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 20.0
+offset_right = 120.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("3_nametag")
+
+[node name="Label" type="Label" parent="Background/NameTag" unique_id=1777317307]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 28.0
+text = "Suture"

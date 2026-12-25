@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueStyle" format=3 uid="uid://35u7xu4un7gx"]
+
+[ext_resource type="Script" uid="uid://dce72as8s2e5k" path="res://gdscript/dialogue_style.gd" id="1_lh8si"]
+
+[resource]
+script = ExtResource("1_lh8si")
+character_name = "Suture"
+background_colour = Color(0.75, 0.24, 0.24, 1)
+background_colour_2 = Color(0.32, 0.0192, 0.0192, 1)
+text_colour = Color(1, 1, 1, 1)
+motif_count = 70
+motif_size = 36.0
+motif_speed = 60.0
+motif_opacity = 0.15
+metadata/_custom_type_script = "uid://dce72as8s2e5k"

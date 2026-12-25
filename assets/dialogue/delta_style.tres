@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueStyle" format=3 uid="uid://dkivu0mwxpnuh"]
+
+[ext_resource type="Script" uid="uid://dce72as8s2e5k" path="res://gdscript/dialogue_style.gd" id="1_lh8si"]
+
+[resource]
+script = ExtResource("1_lh8si")
+character_name = "Delta"
+background_colour = Color(0, 1, 0, 1)
+text_colour = Color(1, 1, 1, 1)
+motif_colour = Color(0, 0.5686275, 0, 1)
+motif_type = 1
+metadata/_custom_type_script = "uid://dce72as8s2e5k"
