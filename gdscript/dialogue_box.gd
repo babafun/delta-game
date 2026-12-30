@@ -14,14 +14,14 @@ var current_style: DialogueStyle
 func _ready() -> void:
 	background.resized.connect(_sync_viewport_size)
 	_sync_viewport_size()
-	var suture_style := load(
+	var suture_style: DialogueStyle = load(
 		"res://assets/dialogue/suture_style.tres"
 	) as DialogueStyle
 	set_character(suture_style)
 
 
 func _sync_viewport_size() -> void:
-	var s := background.size
+	var s: Vector2 = background.size
 	viewport.size = Vector2i(int(s.x), int(s.y))
 	clip.get_material().set_shader_parameter("size", s)
 

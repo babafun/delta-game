@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bnpbkggl56q8r"]
+
+[ext_resource type="PackedScene" uid="uid://bkpgl6r8bj2b" path="res://scenes/player/main.tscn" id="1_6t6h5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6t6h5"]
+sky_top_color = Color(0.6501805, 0.7111784, 0.7927969, 1)
+ground_bottom_color = Color(0.13817275, 0.010907291, 0.03438163, 1)
+
+[sub_resource type="Sky" id="Sky_da4vj"]
+sky_material = SubResource("ProceduralSkyMaterial_6t6h5")
+
+[sub_resource type="Environment" id="Environment_da4vj"]
+background_mode = 2
+sky = SubResource("Sky_da4vj")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6t6h5"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s4h7g"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bj3cx"]
+material = SubResource("StandardMaterial3D_s4h7g")
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_51pqh"]
+albedo_color = Color(0.6745098, 0.53333336, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6t6h5"]
+material = SubResource("StandardMaterial3D_51pqh")
+size = Vector3(10, 1, 10)
+
+[node name="World" type="Node3D" unique_id=980929448]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1870433051]
+environment = SubResource("Environment_da4vj")
+
+[node name="Delta" parent="." unique_id=883232627 instance=ExtResource("1_6t6h5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6870711, 0)
+
+[node name="ExampleGround" type="StaticBody3D" parent="." unique_id=720155783]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExampleGround" unique_id=1476644118]
+shape = SubResource("BoxShape3D_6t6h5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ExampleGround" unique_id=141582618]
+mesh = SubResource("BoxMesh_bj3cx")
+
+[node name="ExampleGround2" type="StaticBody3D" parent="." unique_id=1703554875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6140804, 0, -11.880442)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExampleGround2" unique_id=669509654]
+shape = SubResource("BoxShape3D_6t6h5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ExampleGround2" unique_id=910619273]
+mesh = SubResource("BoxMesh_6t6h5")

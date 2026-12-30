@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bkpgl6r8bj2b"]
+
+[ext_resource type="Script" uid="uid://cgyxpx4n6gunl" path="res://gdscript/player/main.gd" id="1_uqj2r"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_led2e"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s4h7g"]
+points = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="Delta" type="CharacterBody3D" unique_id=883232627]
+script = ExtResource("1_uqj2r")
+
+[node name="PlaceholderMesh" type="MeshInstance3D" parent="." unique_id=1592653168]
+mesh = SubResource("PrismMesh_led2e")
+
+[node name="PlaceholderCollision" type="CollisionShape3D" parent="." unique_id=2141432675]
+shape = SubResource("ConvexPolygonShape3D_s4h7g")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1572626464]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.5, 0, -0.5, 0.8660253, 0, 0.9144726, 1.2843293)
